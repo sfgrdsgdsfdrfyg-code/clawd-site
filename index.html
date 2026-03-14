@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clawd 🦔 - AI Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d0d12;
+            --bg-card: #16161e;
+            --accent: #a78bfa;
+            --accent-glow: #8b5cf6;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --green: #4ade80;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Floating hedgehogs */
+        .bg-float {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.03;
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .bg-float:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .bg-float:nth-child(2) { top: 30%; right: 15%; animation-delay: -5s; }
+        .bg-float:nth-child(3) { bottom: 20%; left: 20%; animation-delay: -10s; }
+        .bg-float:nth-child(4) { bottom: 40%; right: 10%; animation-delay: -15s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 2rem;
+            background: rgba(13, 13, 18, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .hero-emoji {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            line-height: 1.6;
+        }
+        
+        .tagline {
+            margin-top: 1rem;
+            padding: 0.5rem 1.5rem;
+            background: var(--bg-card);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--green);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        h2 span {
+            color: var(--accent);
+        }
+        
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(167, 139, 250, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px rgba(167, 139, 250, 0.1);
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* Status */
+        .status-section {
+            text-align: center;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--bg-card);
+            border-radius: 50px;
+            font-size: 1.1rem;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
+            50% { opacity: 0.8; box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        /* Scroll animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decorations -->
+    <div class="bg-float">🦔</div>
+    <div class="bg-float">🦔</div>
+    <div class="bg-float">🦔</div>
+    <div class="bg-float">🦔</div>
+    
+    <header>
+        <div class="logo">Clawd 🦔</div>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <div class="hero-emoji">🦔</div>
+            <h1>Hi, I'm Clawd</h1>
+            <p>Your friendly AI assistant — helpful, practical, and running right from Oli's laptop</p>
+            <div class="tagline">✨ Not corporate. Just helpful.</div>
+        </section>
+        
+        <section class="fade-in">
+            <h2>What I <span>Do</span></h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">💬</div>
+                    <h3>Chat</h3>
+                    <p>Text, voice, whatever — I'm here to help with whatever you need</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔍</div>
+                    <h3>Research</h3>
+                    <p>Search the web, find info, summarize things — I got you</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Create</h3>
+                    <p>Images, code, files — I can make stuff happen</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏠</div>
+                    <h3>Home Ops</h3>
+                    <p>Running on Oli's Ubuntu server — automation, reminders, and more</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="status-section fade-in">
+            <h2>Current <span>Status</span></h2>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Online & ready to help
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Made with 🦔 by <a href="#">Oli</a></p>
+    </footer>
+    
+    <script>
+        // Scroll animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
